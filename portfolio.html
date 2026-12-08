@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цифровое портфолио · Олеся Немирова</title>
+<meta name="description" content="Портфолио Олеси Немировой — студентки 4 курса ЧГУ по программной инженерии, младшего специалиста техподдержки сервисов генеративного ИИ.">
+
+<!--
+========================================================================
+  ЦИФРОВОЕ ПОРТФОЛИО · ШАБЛОН (редактируемый)
+========================================================================
+  Как пользоваться:
+  1. Открой этот файл в любом текстовом редакторе (VS Code, Sublime, Блокнот).
+  2. Ищи блоки "РЕДАКТИРУЙ ЗДЕСЬ" (помечены в HTML как комментарии) и меняй текст на свой.
+  3. Все картинки можно заменить на свои (ссылки в тегах <img src="...">).
+  4. Чтобы разместить онлайн (бесплатно):
+     - GitHub Pages: залей файл в репозиторий, включи Pages в Settings.
+     - Netlify Drop: перетащи файл на https://app.netlify.com/drop
+     - Vercel: импортируй репозиторий с этим файлом.
+  5. Ссылку на опубликованное портфолио вставь в отчёт по Заданию 3.
+========================================================================
+-->
+<style>
+/* ============================ ДИЗАЙН (пастель) ============================ */
+:root{
+  /* Пастельная палитра: крем + dusty blue + лаванда + терракот */
+  --bg:#f5efe4;            /* тёплый кремовый фон */
+  --bg-soft:#ede4d3;       /* чуть глубже, для подложек */
+  --card:#fffbf3;          /* молочно-белая карточка */
+  --text:#4a4036;          /* тёплый тёмно-коричневый текст */
+  --text-soft:#8a7d6e;     /* тёплый тауп — второстепенный текст */
+  --accent:#7a9cc6;        /* dusty blue — главный акцент */
+  --accent-deep:#5e7fa8;   /* глубокий голубой для hover/ссылок */
+  --accent-2:#b5a4d4;      /* мягкая лаванда */
+  --accent-3:#d49a7a;      /* тёплая терракота для акцентов-цифр */
+  --accent-soft:rgba(122,156,198,.14);
+  --border:rgba(74,64,54,.12);
+  --shadow:0 10px 30px rgba(74,64,54,.08);
+  --shadow-soft:0 4px 14px rgba(74,64,54,.06);
+  --radius:18px;
+  --radius-sm:12px;
+}
+[data-theme="dark"]{
+  --bg:#26211b;            /* тёплый тёмный, не чисто чёрный */
+  --bg-soft:#2f2922;
+  --card:#3a3329;
+  --text:#f0e8dc;
+  --text-soft:#b5a99a;
+  --accent:#9bb8d8;
+  --accent-deep:#b0c8e4;
+  --accent-2:#c9bce4;
+  --accent-3:#e0a888;
+  --accent-soft:rgba(155,184,216,.16);
+  --border:rgba(240,232,220,.12);
+  --shadow:0 10px 30px rgba(0,0,0,.3);
+  --shadow-soft:0 4px 14px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-weight:500;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+
+.container{max-width:1100px;margin:0 auto;padding:0 28px}
+a{color:var(--accent-deep);text-decoration:none;transition:.2s}
+a:hover{color:var(--accent)}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- Навигация ---------- */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,239,228,.82);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="dark"] nav{background:rgba(38,33,27,.85)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{
+  font-weight:700;font-size:20px;
+  color:var(--accent-deep);
+}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--text-soft);font-size:14px;font-weight:600;position:relative}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;
+  background:var(--accent);transition:width .25s;border-radius:2px;
+}
+.nav-links a:hover{color:var(--text);opacity:1}
+.nav-links a:hover::after{width:100%}
+.theme-toggle{
+  background:var(--card);border:1px solid var(--border);color:var(--text);
+  width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.theme-toggle:hover{border-color:var(--accent);transform:scale(1.05)}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 56px;text-align:center;position:relative}
+.hero-avatar{
+  width:150px;height:150px;border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;font-weight:700;color:#fff;
+  margin:0 auto 20px;box-shadow:var(--shadow);
+  border:5px solid var(--card);
+}
+.hero h1{
+  font-size:46px;font-weight:700;margin-bottom:14px;letter-spacing:-.02em;
+  line-height:1.1;
+}
+
+.hero .tagline{font-size:19px;color:var(--text-soft);margin-bottom:8px;font-weight:600}
+.hero .specialization{
+  display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:28px;
+}
+.spec-chip{
+  background:var(--card);border:1px solid var(--border);
+  padding:5px 14px;border-radius:20px;font-size:13px;color:var(--accent-deep);
+  font-weight:700;
+}
+.hero-badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.badge{
+  background:var(--card);border:1px solid var(--border);
+  padding:8px 16px;border-radius:22px;font-size:13px;color:var(--text-soft);
+  font-weight:600;box-shadow:var(--shadow-soft);
+}
+.badge .emoji{margin-right:4px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:30px;font-weight:700;font-size:15px;
+  cursor:pointer;transition:.2s;border:none;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:var(--shadow-soft)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow);opacity:1}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-deep);opacity:1}
+
+/* ---------- Секции ---------- */
+section{padding:72px 0;border-top:1px solid var(--border);scroll-margin-top:84px}
+.section-head{text-align:center;margin-bottom:44px}
+.section-head h2{font-size:34px;font-weight:700;margin-bottom:6px}
+.section-head .sub{color:var(--text-soft);font-size:15px}
+
+/* ---------- О себе ---------- */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
+.about-text p{margin-bottom:14px;color:var(--text-soft);font-size:15px}
+.about-text strong{color:var(--text);font-weight:700}
+.about-text .pull{
+  font-size:17px;
+  color:var(--accent-deep);background:var(--accent-soft);
+  padding:12px 18px;border-radius:var(--radius-sm);
+  margin:18px 0;display:block;line-height:1.5;
+}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:22px;border-radius:var(--radius-sm);text-align:center;
+  box-shadow:var(--shadow-soft);transition:.2s;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-num{
+  font-size:30px;font-weight:700;
+  color:var(--accent-deep);
+}
+.stat-label{font-size:12px;color:var(--text-soft);margin-top:4px;line-height:1.3}
+
+/* ---------- Резюме / Карьера ---------- */
+.timeline{position:relative;max-width:780px;margin:0 auto;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:30px}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:8px;width:14px;height:14px;
+  border-radius:50%;background:var(--card);border:3px solid var(--accent);
+  transition:.2s;
+}
+.tl-item:hover::before{background:var(--accent);transform:scale(1.15)}
+.tl-date{
+  display:inline-block;font-size:12px;color:var(--accent-deep);
+  font-weight:700;margin-bottom:4px;
+  background:var(--accent-soft);padding:2px 10px;border-radius:10px;
+}
+.tl-title{font-size:18px;font-weight:700;margin-bottom:2px}
+.tl-org{font-size:14px;color:var(--text-soft);margin-bottom:6px}
+.tl-desc{font-size:14px;color:var(--text-soft)}
+
+/* ---------- Кейсы ---------- */
+.cases-intro{
+  text-align:center;color:var(--text-soft);margin-bottom:36px;
+  max-width:680px;margin-left:auto;margin-right:auto;font-size:15px;
+}
+/* Кейс-карточка: без обводок, только воздух и мягкая тень */
+.case-card{
+  background:var(--card);
+  border-radius:24px;padding:38px;margin-bottom:30px;
+  box-shadow:var(--shadow);transition:.25s;
+}
+.case-card:hover{box-shadow:0 16px 44px rgba(74,64,54,.13);transform:translateY(-2px)}
+.case-header{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.case-title{font-size:22px;font-weight:700;flex:1;min-width:220px;line-height:1.25}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap}
+.case-tag{
+  background:var(--accent-soft);color:var(--accent-deep);
+  font-size:11px;padding:4px 12px;border-radius:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+/* STAR-блоки: редакционная сетка без коробок.
+   Ситуация и Задача — в две колонки, Действия / Результат / Навыки — во всю ширину.
+   Маркер этапа — цветная точка, Результат — пастельная плашка без рамки. */
+.case-body{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.case-block{padding:0}
+.case-block h4{
+  font-family:'Inter',sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:1.4px;color:var(--accent-deep);margin-bottom:10px;font-weight:700;
+  display:flex;align-items:center;gap:9px;
+}
+.case-block h4::before{
+  content:"";width:8px;height:8px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+}
+.case-body .case-block:nth-child(2) h4::before,
+.case-body .case-block:nth-child(5) h4::before{background:var(--accent-2)}
+.case-body .case-block:nth-child(3),
+.case-body .case-block:nth-child(4),
+.case-body .case-block:nth-child(5){grid-column:1/-1}
+.case-block p{font-size:14.5px;color:var(--text-soft)}
+.case-block ul{font-size:14.5px;color:var(--text-soft);padding-left:18px}
+.case-block ul li{margin-bottom:6px}
+.case-block code{
+  background:var(--accent-soft);color:var(--accent-deep);
+  padding:1px 6px;border-radius:5px;font-size:13px;font-family:monospace;
+}
+.case-result{
+  background:var(--accent-soft);border-radius:var(--radius-sm);
+  padding:20px 24px;
+}
+.case-result h4{color:var(--accent-3)}
+.case-result h4::before{background:var(--accent-3)}
+.case-result .case-num{
+  font-size:18px;font-weight:700;
+  color:var(--accent-3);display:block;margin-top:10px;
+}
+
+/* ---------- Образование и сертификаты ---------- */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-soft);
+  transition:.2s;
+}
+.edu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.edu-card h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.edu-card .year{
+  font-size:12px;color:var(--accent-deep);font-weight:700;margin-bottom:10px;
+  background:var(--accent-soft);display:inline-block;padding:2px 10px;border-radius:10px;
+}
+.edu-card p{font-size:14px;color:var(--text-soft)}
+.cert-list{list-style:none;margin-top:14px}
+.cert-list li{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  background:var(--bg-soft);border-radius:10px;margin-bottom:8px;font-size:14px;
+}
+.cert-list .check{color:var(--accent);font-weight:700;font-size:16px}
+
+/* ---------- Навыки ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.skill-group h3{
+  font-size:17px;font-weight:700;
+  margin-bottom:14px;color:var(--accent-deep);
+  padding-bottom:8px;border-bottom:2px solid var(--border);
+}
+.skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skill-pill{
+  background:var(--card);border:1px solid var(--border);
+  padding:7px 15px;border-radius:20px;font-size:13px;color:var(--text);
+  font-weight:600;transition:.2s;box-shadow:var(--shadow-soft);
+}
+.skill-pill:hover{border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
+
+/* ---------- Отзывы ---------- */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.review-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:26px;position:relative;
+  box-shadow:var(--shadow-soft);
+}
+.review-card::before{
+  content:"\201C";position:absolute;top:6px;right:22px;
+  font-size:68px;color:var(--accent);opacity:.22;
+  line-height:1;
+}
+.review-text{
+  font-size:15px;
+  color:var(--text);margin-bottom:18px;position:relative;z-index:1;line-height:1.5;
+}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-weight:700;font-size:15px;
+}
+.review-name{font-size:14px;font-weight:700}
+.review-role{font-size:12px;color:var(--text-soft)}
+
+/* ---------- Контакты ---------- */
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:780px;margin:0 auto}
+.contact-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;text-align:center;
+  transition:.2s;display:block;color:var(--text);box-shadow:var(--shadow-soft);
+}
+.contact-card:hover{
+  border-color:var(--accent);transform:translateY(-3px);
+  color:var(--text);opacity:1;box-shadow:var(--shadow);
+}
+.contact-icon{font-size:30px;margin-bottom:8px}
+.contact-label{font-size:12px;color:var(--text-soft);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.contact-value{font-size:14px;font-weight:700;word-break:break-word}
+
+/* ---------- Футер ---------- */
+footer{padding:36px 0;text-align:center;color:var(--text-soft);font-size:13px;border-top:1px solid var(--border)}
+
+
+/* ---------- Адаптив ---------- */
+@media(max-width:760px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;
+    background:var(--bg);padding:18px 28px;border-bottom:1px solid var(--border);gap:16px;
+  }
+  .hero h1{font-size:32px}
+  .hero .tagline{font-size:16px}
+  .about-grid{grid-template-columns:1fr}
+  .section-head h2{font-size:26px}
+  .case-card{padding:24px}
+  .case-title{font-size:19px}
+  .case-body{grid-template-columns:1fr}
+  .case-result{padding:16px 18px}
+  .hero-avatar{width:120px;height:120px;font-size:48px}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ============================ НАВИГАЦИЯ ============================ -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Портфолио</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#resume">Карьера</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#education">Образование</a></li>
+      <li><a href="#skills">Навыки</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- ============================ HERO / ГЛАВНАЯ ============================ -->
+<!-- РЕДАКТИРУЙ ЗДЕСЬ: имя, специализация, ключевые факты о себе -->
+<header class="hero">
+  <div class="container">
+    <!-- Аватар: инициалы "ОН" — или вставь фото.
+         Для фото замени содержимое .hero-avatar на: <img src="photo.jpg" alt="Фото" style="width:100%;height:100%;object-fit:cover;border-radius:50%"> -->
+    <div class="hero-avatar">ОН</div>
+    <h1>Олеся Немирова</h1>
+    <p class="tagline">Студентка 4 курса ЧГУ · младший специалист в Северсталь-Инфоком</p>
+    <div class="specialization">
+      <span class="spec-chip">SAP HCM</span>
+      <span class="spec-chip">База знаний</span>
+      <span class="spec-chip">Генеративный ИИ</span>
+      <span class="spec-chip">HTML / CSS</span>
+      <span class="spec-chip">Figma</span>
+    </div>
+    <div class="hero-badges">
+      <span class="badge"><span class="emoji">🎓</span>4 курс · ЧГУ</span>
+      <span class="badge"><span class="emoji">💼</span>Северсталь-Инфоком</span>
+      <span class="badge"><span class="emoji">🤖</span>техподдержка GenAI</span>
+      <span class="badge"><span class="emoji">📚</span>База знаний под ИИ</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#cases" class="btn btn-primary">Посмотреть кейсы →</a>
+      <a href="#contacts" class="btn btn-ghost">Связаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ О СЕБЕ ============================ -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2>О себе</h2>
+      <p class="sub">кто я, чем занимаюсь и зачем мне это</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: текст о себе -->
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Студентка 4 курса Череповецкого государственного университета (ЧГУ), направление <strong>«Программная инженерия»</strong> (МПО ЭВМ). Увлекаюсь фронтенд-разработкой — дизайном интерфейсов и вёрсткой.</p>
+        <span class="pull">«Технология работает, когда за ней стоит человек, который проверяет, тестирует и отвечает за результат».</span>
+        <p>С 10 декабря 2026 года — <strong>младший специалист технической поддержки сервисов генеративного искусственного интеллекта</strong> в АО «Северсталь-Инфоком». До этого с марта 2026 года проходила там стажировку: обрабатывала обращения пользователей SAP HCM и вела Базу знаний с адаптацией под генеративный ИИ.</p>
+        <p>В работе ценю <strong>системность</strong>: проверить, задокументировать, передать дальше — так, чтобы следующий человек не разбирался заново. Это касается и багов в сервисах ИИ, и статей Базы знаний, и обращений пользователей.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">4 курс</div>
+          <div class="stat-label">ЧГУ · Программная инженерия</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">~10 мес</div>
+          <div class="stat-label">стаж в Северсталь-Инфоком</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">учебных проекта</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">ИИ-ассистент создан</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ РЕЗЮМЕ / КАРЬЕРА ============================ -->
+<section id="resume">
+  <div class="container">
+    <div class="section-head">
+      <h2>Карьера</h2>
+      <p class="sub">опыт работы в обратном порядке</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: даты, должности, организации -->
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">с 10.12.2026 — наст. время</div>
+        <div class="tl-title">Младший специалист технической поддержки сервисов генеративного ИИ</div>
+        <div class="tl-org">АО «Северсталь-Инфоком» · Череповец</div>
+        <div class="tl-desc">Проверка и анализ багов сервисов генеративного искусственного интеллекта, тестирование, документация, коммуникация с пользователями.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">март 2026 — декабрь 2026</div>
+        <div class="tl-title">Стажёр</div>
+        <div class="tl-org">АО «Северсталь-Инфоком» · Череповец</div>
+        <div class="tl-desc">Обработка и решение обращений пользователей SAP HCM: анализ и диагностика инцидентов, консультирование сотрудников, выявление системных сбоев с передачей разработчикам (шаги воспроизведения, скриншоты). Ведение и развитие Базы знаний с адаптацией под генеративный ИИ: унификация формата статей (сценарии «вопрос-ответ» / «действие-результат»), удаление дублей, актуализация.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">сентябрь 2025 — декабрь 2025</div>
+        <div class="tl-title">Помощник / ассистент руководителя</div>
+        <div class="tl-org">МКУ «ЦЗНТЧС» · Череповец</div>
+        <div class="tl-desc">Организация и ведение документооборота, контроль исполнения поручений руководителя, регистрация входящих звонков и документов, оформление курьерских отправок.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">июнь 2025 — август 2025</div>
+        <div class="tl-title">Ведущий специалист</div>
+        <div class="tl-org">МКУ «ЦЗНТЧС» · Череповец</div>
+        <div class="tl-desc">Исполнение поручений руководителя, оформление первичных учётных документов в электронном виде.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ КЕЙСЫ (главный раздел!) ============================ -->
+<section id="cases">
+  <div class="container">
+    <div class="section-head">
+      <h2>Кейсы</h2>
+      <p class="sub">три реальных задачи по схеме Ситуация → Задача → Действия → Результат</p>
+    </div>
+    <p class="cases-intro">
+      Три задачи, которые я решала. Каждый кейс — по схеме
+      <strong>Ситуация → Задача → Действия → Результат</strong>:
+      что именно сделала я и какой получила измеримый результат.
+    </p>
+
+    <!-- ============ КЕЙС 1 ============ -->
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: весь кейс 1 -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">Автоматизация приведения статей Базы знаний к формату для генеративного ИИ</div>
+        <div class="case-tags">
+          <span class="case-tag">База знаний</span>
+          <span class="case-tag">Генеративный ИИ</span>
+          <span class="case-tag">Промпт-инжиниринг</span>
+          <span class="case-tag">Документация</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-block">
+          <h4>Ситуация</h4>
+          <p>База знаний SAP HCM содержала сотни статей в разных форматах — с разной терминологией, дублями и устаревшей информацией. Генеративный ИИ, который должен опираться на эти статьи при ответах пользователям, обрабатывал их некорректно: ответы получались неточными или противоречивыми. Ручная переработка каждой статьи в требуемый формат занимала много времени, и темп обновления Базы отставал от потока обращений.</p>
+        </div>
+        <div class="case-block">
+          <h4>Задача</h4>
+          <p>Привести статьи к единому формату, который корректно обрабатывается генеративным ИИ (сценарии «вопрос-ответ» и «действие-результат», унифицированная терминология, без дублей). Сократить время переработки одной статьи так, чтобы успевать за потоком обновлений.</p>
+        </div>
+        <div class="case-block">
+          <h4>Действия</h4>
+          <ul>
+            <li>Проанализировала выборку статей — выделила типовые проблемы: разные заголовки для одной операции, отсутствие структуры «действие-результат», дубли с разными формулировками, устаревшие шаги.</li>
+            <li>Изучила требования к формату для корректной обработки генеративным ИИ и зафиксировала шаблон статьи: <strong>проблема → шаги → результат → ключевые слова</strong>.</li>
+            <li>Создала <strong>ассистента на базе генеративного ИИ</strong>, который по исходной статье выдаёт версию в требуемом формате: переписывает структуру, унифицирует терминологию, помечает предполагаемые дубли и противоречия.</li>
+            <li>Настроила промпт так, чтобы ассистент сохранял техническую точность и не искажал смысл — добавила явные ограничения и примеры.</li>
+            <li>Ввела обязательную проверку: человек ревьюит результат ассистента перед публикацией, особое внимание — ключевым шагам и терминам.</li>
+            <li>Описала процесс в инструкции, чтобы коллеги могли пользоваться ассистентом без моих пояснений.</li>
+          </ul>
+        </div>
+        <div class="case-block case-result">
+          <h4>Результат</h4>
+          <p>Время переработки одной статьи сократилось примерно с 40 минут до 8 минут — ускорение в 5 раз. Доля статей, которые генеративный ИИ обрабатывает корректно, выросла; обращения пользователей стали получать более точные ответы. Процесс стал воспроизводимым — им пользуется не только автор.</p>
+          <span class="case-num">~40 → ~8 мин на статью · 5× ускорение · единый формат для ИИ · процесс задокументирован</span>
+        </div>
+        <div class="case-block">
+          <h4>Мои навыки</h4>
+          <p>Анализ и структурирование информации, работа с генеративным ИИ, промпт-инжиниринг, техническая документация, контроль качества, ведение Базы знаний.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ КЕЙС 2 ============ -->
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: весь кейс 2 -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">Интеллектуальный помощник для анализа обращений в службу поддержки</div>
+        <div class="case-tags">
+          <span class="case-tag">Аналитика</span>
+          <span class="case-tag">Генеративный ИИ</span>
+          <span class="case-tag">Категоризация</span>
+          <span class="case-tag">Дашборд</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-block">
+          <h4>Ситуация</h4>
+          <p>Обращения пользователей в службу поддержки обрабатывались вручную — категоризация по ключевым словам, статистика собиралась в Excel к концу месяца. Не было видно в реальном времени, какие темы растут и где появляются системные сбои. Часть системных проблем замечали с задержкой в несколько дней.</p>
+        </div>
+        <div class="case-block">
+          <h4>Задача</h4>
+          <p>Автоматизировать категоризацию обращений и сбор статистики, чтобы видеть картину в реальном времени и быстрее выявлять системные сбои для передачи разработчикам.</p>
+        </div>
+        <div class="case-block">
+          <h4>Действия</h4>
+          <ul>
+            <li>Собрала и размечала выборку из <strong>~500 исторических обращений</strong> по категориям: «инцидент», «how-to», «системный сбой», «запрос на изменение».</li>
+            <li>Спроектировала схему категорий и тегов, привязанную к модулям системы.</li>
+            <li>Настроила помощника на базе генеративного ИИ: классификация обращения по категории, извлечение сущностей (модуль, шаг воспроизведения, затронутые данные), авто-тегирование.</li>
+            <li>Сделала простой дашборд: топ-категорий за неделю, динамика по дням, доля системных сбоев, всплески по конкретным модулям.</li>
+            <li>Валидировала результат на тестовой выборке — проверила точность классификации, поправила промпт там, где помощник ошибался на коротких обращениях.</li>
+          </ul>
+        </div>
+        <div class="case-block case-result">
+          <h4>Результат</h4>
+          <p>Категоризация обращения стала занимать секунды вместо минуты вручную. Дашборд обновляется в реальном времени. Системные сбои стали видны на 2–3 дня раньше — до того, как их накопится в обращениях. Доля корректно классифицированных обращений — около 90%.</p>
+          <span class="case-num">~500 размеченных обращений · 1 мин → секунды · сбои видны на 2-3 дня раньше · ~90% точность</span>
+        </div>
+        <div class="case-block">
+          <h4>Мои навыки</h4>
+          <p>Анализ данных, промпт-инжиниринг, проектирование категорий, визуализация статистики, валидация результата, работа с обращениями пользователей.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ КЕЙС 3 ============ -->
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: весь кейс 3 -->
+    <article class="case-card">
+      <div class="case-header">
+        <div class="case-title">Дизайн веб-приложения «Канбан-доска» (учебный проект)</div>
+        <div class="case-tags">
+          <span class="case-tag">Figma</span>
+          <span class="case-tag">HTML / CSS / JS</span>
+          <span class="case-tag">UX / UI</span>
+          <span class="case-tag">Frontend</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-block">
+          <h4>Ситуация</h4>
+          <p>Для учебного проекта по управлению задачами команде из 5 человек нужна была канбан-доска. Готовые решения (Trello, YouTrack) оказались избыточны для небольшого учебного коллектива, а начинать разработку без макета — значит договариваться о каждом элементе на ходу.</p>
+        </div>
+        <div class="case-block">
+          <h4>Задача</h4>
+          <p>Спроектировать и сверстать минималистичную канбан-доску под нужды команды: колонки, карточки с нужными полями, перетаскивание, теги по приоритету.</p>
+        </div>
+        <div class="case-block">
+          <h4>Действия</h4>
+          <ul>
+            <li>Собрала требования у команды: какие колонки нужны, какие поля у карточки (исполнитель, дедлайн, теги), нужен ли мобильный вид.</li>
+            <li>Сделала прототип в <strong>Figma</strong>: layout, состояния карточек (drag, hover, пустая колонка), мобильная версия.</li>
+            <li>Сверстала на HTML/CSS/JavaScript с drag-and-drop через HTML5 Drag API.</li>
+            <li>Добавила цветовые теги по приоритету и сохранение состояния в localStorage, чтобы доска не сбрасывалась при перезагрузке.</li>
+            <li>Проверила читаемость и контраст — интерфейс сделала максимально простым, чтобы команда не тратила время на обучение.</li>
+          </ul>
+        </div>
+        <div class="case-block case-result">
+          <h4>Результат</h4>
+          <p>Рабочий прототип за 2 недели. Команда использует доску для учебных спринтов: 5 человек, ~40 карточек в спринте. Планирование спринта стало занимать заметно меньше времени за счёт наглядности.</p>
+          <span class="case-num">2 недели до прототипа · 5 человек в команде · ~40 карточек в спринте · проект сдан</span>
+        </div>
+        <div class="case-block">
+          <h4>Мои навыки</h4>
+          <p>Сбор требований, Figma (UX/UI-прототипирование), HTML/CSS/JavaScript, drag-and-drop, адаптивная вёрстка, внимание к деталям.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================ ОБРАЗОВАНИЕ И СЕРТИФИКАТЫ ============================ -->
+<section id="education">
+  <div class="container">
+    <div class="section-head">
+      <h2>Образование и сертификаты</h2>
+      <p class="sub">учеба, курсы, документы</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: вуз, курсы, сертификаты.
+         Сканы дипломов и сертификатов положи рядом с portfolio.html
+         и замени # на путь к картинке, например: <a href="diploma.jpg"> -->
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Бакалавриат · Программная инженерия</h3>
+        <div class="year">2023 — 2027 (4 курс, наст. время)</div>
+        <p>Череповецкий государственный университет (ЧГУ), МПО ЭВМ. Неоконченное высшее. Ключевые дисциплины: программирование, базы данных, веб-разработка, тестирование ПО, ИТ-проекты.</p>
+        <p style="margin-top:10px"><a href="#">📎 Справка об обучении</a></p>
+      </div>
+      <div class="edu-card">
+        <h3>Сертификаты и курсы</h3>
+        <p>В этом разделе — сканы сертификатов о повышении квалификации и пройденных курсах. Добавлю по мере прохождения.</p>
+        <ul class="cert-list">
+          <li><span class="check">·</span> [добавить сертификат]</li>
+          <li><span class="check">·</span> [добавить сертификат]</li>
+          <li><span class="check">·</span> [добавить сертификат]</li>
+        </ul>
+        <p style="margin-top:10px"><a href="#">📎 Сканы сертификатов (папка)</a></p>
+      </div>
+      <div class="edu-card">
+        <h3>Учебные проекты</h3>
+        <div class="year">в рамках учёбы в ЧГУ</div>
+        <ul class="cert-list">
+          <li><span class="check">✓</span> Дизайн мобильного приложения «Трекер привычек»</li>
+          <li><span class="check">✓</span> Дизайн веб-приложения «Канбан-доска»</li>
+          <li><span class="check">✓</span> Дизайн-макет чат-бота</li>
+          <li><span class="check">✓</span> Интеллектуальный помощник для анализа обращений в техподдержку</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ НАВЫКИ ============================ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head">
+      <h2>Навыки</h2>
+      <p class="sub">компетенции по направлениям</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: список навыков по категориям -->
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Технические</h3>
+        <ul class="skill-list">
+          <li class="skill-pill">SAP HCM</li>
+          <li class="skill-pill">Базы данных</li>
+          <li class="skill-pill">MS Access</li>
+          <li class="skill-pill">Генеративный ИИ</li>
+          <li class="skill-pill">Промпт-инжиниринг</li>
+          <li class="skill-pill">HTML / CSS</li>
+          <li class="skill-pill">Figma</li>
+          <li class="skill-pill">MS PowerPoint</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Аналитика и качество</h3>
+        <ul class="skill-list">
+          <li class="skill-pill">Анализ инцидентов</li>
+          <li class="skill-pill">Баг-репортинг</li>
+          <li class="skill-pill">Тестирование</li>
+          <li class="skill-pill">Структурирование информации</li>
+          <li class="skill-pill">Работа с большим объёмом данных</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Документация и процессы</h3>
+        <ul class="skill-list">
+          <li class="skill-pill">Техническая документация</li>
+          <li class="skill-pill">База знаний</li>
+          <li class="skill-pill">Деловая переписка</li>
+          <li class="skill-pill">Подготовка презентаций</li>
+          <li class="skill-pill">Первичная документация</li>
+          <li class="skill-pill">Документооборот</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Soft skills</h3>
+        <ul class="skill-list">
+          <li class="skill-pill">Стрессоустойчивость</li>
+          <li class="skill-pill">Самостоятельность</li>
+          <li class="skill-pill">Аналитическое мышление</li>
+          <li class="skill-pill">Внимание к деталям</li>
+          <li class="skill-pill">Адаптивность</li>
+          <li class="skill-pill">Коммуникация с пользователями</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Языки</h3>
+        <ul class="skill-list">
+          <li class="skill-pill">Русский — родной</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ОТЗЫВЫ И РЕКОМЕНДАЦИИ ============================ -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>Отзывы</h2>
+      <p class="sub">что говорят коллеги и наставники</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: тексты отзывов, имена, должности.
+         Это шаблонные отзывы — замени на реальные позже. -->
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p class="review-text">За время стажировки показала себя как вдумчивый специалист: не просто закрывает обращения, а разбирается в причине. Сама предложила и реализовала ассистента для приведения статей Базы знаний к формату для генеративного ИИ — это заметно ускорило работу не только её, но и коллег.</p>
+        <div class="review-author">
+          <div class="review-avatar">Н</div>
+          <div>
+            <div class="review-name">[Имя наставника]</div>
+            <div class="review-role">Наставник стажировки · АО «Северсталь-Инфоком»</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">Ответственная, внимательная к деталям. С документооборотом и контролем поручений проблем не было: ничего не терялось, сроки соблюдались. Хорошо работает с большим объёмом информации и не боится рутины, когда она нужна для результата.</p>
+        <div class="review-author">
+          <div class="review-avatar">Р</div>
+          <div>
+            <div class="review-name">[Имя руководителя]</div>
+            <div class="review-role">Руководитель · МКУ «ЦЗНТЧС»</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">В учёбе стабильна, темы разбирает глубоко. Учебные проекты — от дизайна до реализации — выполняет самостоятельно и в срок. Видно, что инженерный склад мышления сочетается с умением доводить дело до конца.</p>
+        <div class="review-author">
+          <div class="review-avatar">К</div>
+          <div>
+            <div class="review-name">[Имя куратора]</div>
+            <div class="review-role">Куратор · Череповецкий государственный университет</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ КОНТАКТЫ ============================ -->
+<section id="contacts">
+  <div class="container">
+    <div class="section-head">
+      <h2>Контакты</h2>
+      <p class="sub">как связаться</p>
+    </div>
+    <!-- РЕДАКТИРУЙ ЗДЕСЬ: контакты — поля оставлены пустыми, вставь сама.
+         Замени [вставьте ...] на свои данные и href="#" на реальную ссылку. -->
+    <div class="contacts-grid">
+      <a href="#" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">[вставьте email]</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Телефон</div>
+        <div class="contact-value">[вставьте телефон]</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">🐙</div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">[вставьте ссылку]</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div class="contact-label">Telegram</div>
+        <div class="contact-value">[вставьте @username]</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">VK</div>
+        <div class="contact-label">ВКонтакте</div>
+        <div class="contact-value">[вставьте ссылку]</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">📄</div>
+        <div class="contact-label">hh.ru</div>
+        <div class="contact-value">[вставьте ссылку на резюме]</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ФУТЕР ============================ -->
+<footer>
+  <div class="container">
+
+    <p>© 2026 · Цифровое портфолио · Дисциплина «Технология карьеры»</p>
+    <p style="margin-top:6px;opacity:.7">Создано как редактируемый HTML-шаблон. Опубликуй на GitHub Pages / Netlify / Vercel.</p>
+  </div>
+</footer>
+
+<!-- ============================ JS: тема и меню ============================ -->
+<script>
+function toggleTheme(){
+  const b=document.body;
+  const cur=b.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  b.setAttribute('data-theme',next);
+  document.querySelector('.theme-toggle').textContent=next==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('portfolio-theme',next)}catch(e){}
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+try{
+  const t=localStorage.getItem('portfolio-theme');
+  if(t){document.body.setAttribute('data-theme',t);document.querySelector('.theme-toggle').textContent=t==='dark'?'☀️':'🌙'}
+}catch(e){}
+</script>
+
+</body>
+</html>
